@@ -16,6 +16,7 @@ on:
 
 env:
   SRC_REPO: ognis163/MeterZone
+  SRC_REF: v1.7
   IMAGE: ghcr.io/ognis163/meterzone-dist
 
 jobs:
@@ -28,11 +29,12 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: ${{ env.SRC_REPO }}
+          ref: ${{ env.SRC_REF }}
           path: src
 
       - uses: actions/setup-go@v5
         with:
-          go-version: '1.23'
+          go-version-file: src/go.mod
           cache-dependency-path: src/go.sum
 
       - name: Версия приложения
@@ -41,6 +43,10 @@ jobs:
           V=$(sed -n 's/^const version = "\(.*\)"$/\1/p' src/main.go | head -n1)
           echo "Версия: $V"
           echo "version=$V" >> "$GITHUB_OUTPUT"
+
+      - name: Тесты
+        working-directory: src
+        run: go test ./...
 
       - name: Сборка бинарников
         working-directory: src
@@ -116,7 +122,9 @@ jobs:
           name: MeterZone ${{ needs.binaries.outputs.version }}
           make_latest: true
           body: |
-            Готовые сборки MeterZone ${{ needs.binaries.outputs.version }}.
+            MeterZone открывается без логина и пароля. Один PDF водоканала заполняет включённые услуги воды, водоотведения и негативного воздействия по адресу объекта.
+
+            Для обновления Synology выполните в папке действующего проекта `sudo docker compose pull meterzone` и `sudo docker compose up -d meterzone`. Сохраните прежний путь тома /data. [Инструкция для DSM](https://github.com/ognis163/meterzone-dist/blob/main/docs/INSTALL_DSM.md).
 
             | Файл | Для чего |
             |---|---|

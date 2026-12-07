@@ -17,6 +17,19 @@
 | Бинарники и установщик | [Releases](https://github.com/ognis163/meterzone-dist/releases/latest) |
 | Исходный код | [ognis163/MeterZone](https://github.com/ognis163/MeterZone) |
 
+## Версия 1.7
+
+Вход в приложение свободный для всех, кто может подключиться к нему. В месячном расчёте один PDF водоканала заполняет три услуги по адресу выбранного объекта. Docker-образ включает утилиту чтения PDF.
+
+Для обновления Synology откройте каталог существующего проекта и выполните
+
+```sh
+sudo docker compose pull meterzone
+sudo docker compose up -d meterzone
+```
+
+Для установки именно версии 1.7 укажите `ghcr.io/ognis163/meterzone-dist:1.7`. Данные приложения хранятся в подключённом каталоге `/data`. [Переход с локальной сборки и проверка версии](docs/INSTALL_DSM.md#обновление).
+
 ## Куда ставим
 
 **Synology DSM 7** — нужен пакет Container Manager, около 5 минут
@@ -69,7 +82,7 @@ curl -fsSL https://github.com/ognis163/meterzone-dist/releases/latest/download/i
 
 ```sh
 curl http://127.0.0.1:8099/healthz
-# {"ok":true,"version":"1.5","uptime":"5s","db":"/data/meterzone.db"}
+# {"ok":true,"version":"1.7","uptime":"5s"}
 ```
 
 Дальше: создайте объект (дом, магазин, офис), добавьте к нему счётчики —

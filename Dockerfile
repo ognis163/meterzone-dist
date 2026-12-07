@@ -2,11 +2,11 @@
 # Собирается в GitHub Actions из уже готового бинарника, поэтому внутри
 # нет Go и нечего компилировать: слой только копирует файл.
 
-FROM alpine:3.20
+FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
 
 # ca-certificates — для SMTP через SSL/STARTTLS.
 # tzdata — для корректного часового пояса.
-RUN apk add --no-cache ca-certificates tzdata
+RUN apk --no-cache upgrade && apk add --no-cache ca-certificates tzdata poppler-utils
 
 WORKDIR /app
 
@@ -31,4 +31,3 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
 
 ENTRYPOINT ["/app/meterzone"]
 
-# MeterZone 1.5.7
