@@ -17,7 +17,7 @@
 | Бинарники и установщик | [Releases](https://github.com/ognis163/meterzone-dist/releases/latest) |
 | Исходный код | [ognis163/MeterZone](https://github.com/ognis163/MeterZone) |
 
-## Версия 1.7.2
+## Версия 1.7.3
 
 При загрузке PDF водоканала используются улица, дом и квартира или помещение из карточки объекта. Уведомления о пропущенных полях открываются поверх формы и сохраняют введённые данные.
 
@@ -28,7 +28,7 @@ sudo docker compose pull meterzone
 sudo docker compose up -d meterzone
 ```
 
-Для установки именно версии 1.7.2 укажите `ghcr.io/ognis163/meterzone-dist:1.7.2`. Данные приложения хранятся в подключённом каталоге `/data`. [Переход с локальной сборки и проверка версии](docs/INSTALL_DSM.md#обновление).
+Для установки именно версии 1.7.3 укажите `ghcr.io/ognis163/meterzone-dist:1.7.3`. Данные приложения хранятся в подключённом каталоге `/data`. [Переход с локальной сборки и проверка версии](docs/INSTALL_DSM.md#обновление).
 
 ## Куда ставим
 
@@ -82,7 +82,7 @@ curl -fsSL https://github.com/ognis163/meterzone-dist/releases/latest/download/i
 
 ```sh
 curl http://127.0.0.1:8099/healthz
-# {"ok":true,"version":"1.7.2","uptime":"5s"}
+# {"ok":true,"version":"1.7.3","uptime":"5s"}
 ```
 
 Дальше: создайте объект (дом, магазин, офис), добавьте к нему счётчики —
